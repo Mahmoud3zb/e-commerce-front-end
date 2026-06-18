@@ -1,5 +1,7 @@
-import { Col, Container, Nav, Navbar, Row } from "react-bootstrap";
-import { sampleProducts } from "./data";
+import {  Container, Nav, Navbar } from "react-bootstrap";
+
+// import Home from "./pages/Home";
+import { Outlet } from "react-router-dom";
 
 function App() {
   return (
@@ -28,15 +30,8 @@ function App() {
 
       <main>
         <Container className="mt-3">
-          <Row>
-            {sampleProducts.map((product) => (
-              <Col key={product.slug} sm={12} md={6} lg={4} className="mb-3">
-                <img src={product.image} alt={product.name} />
-                <h2>{product.name}</h2>
-                <p>{product.price}</p>
-              </Col>
-            ))}
-          </Row>
+          {/* <Home /> */}
+          <Outlet />
         </Container>
       </main>
 
